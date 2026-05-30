@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Registered Users - Admin Panel{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --bs-primary: #4f46e5; --bs-primary-rgb: 79, 70, 229;
+        --bs-success: #10b981; --bs-danger: #ef4444;
+        --bs-warning: #f59e0b; --bs-light: #f8fafc;
+        --bs-body-bg: #f1f5f9; --bs-body-color: #334155;
+        --bs-border-radius: 0.5rem;
+    }
+    .table { --bs-table-striped-bg: rgba(var(--bs-primary-rgb), 0.02); --bs-table-hover-bg: rgba(var(--bs-primary-rgb), 0.04); font-size: 0.95rem; }
+    .card-header { background-color: var(--bs-light); border-bottom: 1px solid #e2e8f0; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">Registered Users</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h5 class="mb-0">All User Accounts</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Username</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Address</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td class="ps-4"><strong>{{ user.username }}</strong></td>
+                            <td>{{ user.email }}</td>
+                            {% if user.customer_details %}
+                                <td>{{ user.customer_details.phone_no }}</td>
+                                <td>{{ user.customer_details.address }}, {{ user.customer_details.pincode }}</td>
+                            {% else %}
+                                <td colspan="2" class="text-muted">No profile details provided.</td>
+                            {% endif %}
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center p-4">There are no registered users.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

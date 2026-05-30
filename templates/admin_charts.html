@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Summary Charts - Admin Panel{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --bs-primary: #4f46e5;
+        --bs-success: #10b981;
+        --bs-danger: #ef4444;
+        --bs-body-bg: #f1f5f9;
+        --bs-border-radius: 0.5rem;
+    }
+    .card-header { background-color: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .card-body { min-height: 400px; } 
+    img.chart-img { 
+        width: 100%; 
+        max-height: 350px; 
+        object-fit: contain; 
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">Summary Charts</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Overall Spot Status</h5>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center p-3">
+                    
+                    {% if status_chart_filename %}
+                        <img class="chart-img" src="{{ url_for('static', filename=status_chart_filename) }}" alt="Spot Status Chart">
+                    {% else %}
+                        <div class="text-center text-muted">
+                            <i class="bi bi-pie-chart fs-1"></i>
+                            <p class="mt-2">No spot data available to generate this chart.</p>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Occupancy per Parking Lot</h5>
+                </div>
+                <div class="card-body d-flex align-items-center justify-content-center p-3">
+
+                    {% if lot_chart_filename %}
+                        <img class="chart-img" src="{{ url_for('static', filename=lot_chart_filename) }}" alt="Occupancy Bar Chart">
+                    {% else %}
+                        <div class="text-center text-muted">
+                            <i class="bi bi-bar-chart-steps fs-1"></i>
+                            <p class="mt-2">No parking lot data available to generate this chart.</p>
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

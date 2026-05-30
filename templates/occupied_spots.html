@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Occupied Spots - Admin Panel{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --bs-primary: #4f46e5; --bs-body-bg: #f1f5f9;
+        --bs-body-color: #334155; --bs-border-radius: 0.5rem;
+    }
+    .table { font-size: 0.95rem; }
+    .card-header { background-color: var(--bs-light); border-bottom: 1px solid #e2e8f0; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">All Occupied Spots</h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Lot Name</th>
+                            <th>Spot </th>
+                            <th>Vehicle Number</th>
+                            <th>Parked By</th>
+                            <th>Parked Duration</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in reservation_details %}
+                        <tr>
+                            <td class="ps-4"><strong>{{ res.parking_spot.parking_lot.name }}</strong></td>
+                            <td>{{ res.parking_spot.spot_number }}</td>
+                            <td><span class="badge bg-secondary">{{ res.vehicle_number }}</span></td>
+                            <td>{{ res.user.username }}</td>
+                            <td>{{ res.duration }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center p-4">There are currently no occupied spots.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

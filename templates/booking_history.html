@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}My Booking History - Vehicle Parking App{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --bs-blue: #2563eb;
+        --bs-info: #6366f1;
+        --bs-body-bg: #f8fafc;
+        --bs-body-color: #1e293b;
+        --bs-border-radius: 0.75rem;
+    }
+    .table { font-size: 0.95rem; }
+    .card-header { background-color: var(--bs-light); border-bottom: 1px solid #e2e8f0; }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h2">My Booking History</h1>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-outline-secondary">
+            &larr; Back to Dashboard
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped mb-0 align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">Parking Lot</th>
+                            <th>Spot</th>
+                            <th>Vehicle</th>
+                            <th>Parked On</th>
+                            <th>Released On</th>
+                            <th class="text-center">Duration</th>
+                            <th class="text-end pe-4">Final Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for res in booking_history %}
+                        <tr>
+                            <td class="ps-4"><strong>{{ res.parking_spot.parking_lot.name }}</strong></td>
+                            <td><span class="badge bg-info text-dark">{{ res.parking_spot.spot_number }}</span></td>
+                            <td><span class="badge bg-secondary">{{ res.vehicle_number }}</span></td>
+                            <td>{{ res.parked_on.strftime('%d-%b-%y, %I:%M %p') }}</td>
+                            <td>{{ res.vacated_on.strftime('%d-%b-%y, %I:%M %p') }}</td>
+                            <td class="text-center">{{ res.duration_min }} mins</td>
+                            <td class="text-end pe-4"><span class="badge bg-success">₹{{ "%.2f"|format(res.total_cost) }}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center p-4">You have no past booking history.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

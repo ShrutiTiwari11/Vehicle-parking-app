@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Vehicle Parking App{% endblock %}
+
+{% block styles %}
+<style>
+    :root {
+        --primary-color: #34495e; 
+        --primary-dark: #2c3e50; 
+        --text-light: #ffffff;
+    }
+    .content-wrapper {
+        flex-grow: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f0f2f5;
+        padding: 2rem 1rem;
+    }
+    .register-card {
+        border: none;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        max-width: 600px; 
+        width: 100%;
+        background-color: var(--text-light);
+    }
+    .register-card-header {
+        background-color: var(--primary-color);
+        color: var(--text-light);
+        border-top-left-radius: 0.75rem;
+        border-top-right-radius: 0.75rem;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    .btn-theme {
+        background-color: var(--primary-color);
+        color: var(--text-light);
+        border-color: var(--primary-color);
+        padding: 0.75rem;
+        font-weight: 500;
+        transition: background-color 0.2s ease;
+    }
+    .btn-theme:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="register-card">
+        <div class="register-card-header">
+            <h2 class="mb-0">Create Your Account</h2>
+        </div>
+        <div class="card-body p-4">
+            <form action="{{ url_for('register') }}" method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="username" class="form-label fw-bold">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label fw-bold">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="password" class="form-label fw-bold">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="cpassword" class="form-label fw-bold">Confirm Password</label>
+                        <input type="password" class="form-control" id="cpassword" name="cpassword" required>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="phone_no" class="form-label fw-bold">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone_no" name="phone_no" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="pincode" class="form-label fw-bold">Pincode</label>
+                        <input type="text" class="form-control" id="pincode" name="pincode" required>
+                    </div>
+                </div>
+                 <div class="mb-3">
+                    <label for="address" class="form-label fw-bold">Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+                </div>
+                <div class="d-grid gap-2 mb-3">
+                    <button type="submit" class="btn btn-theme btn-lg w-100">Register</button>
+                </div>
+                <p class="text-center mb-0">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
